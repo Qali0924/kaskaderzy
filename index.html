@@ -1,0 +1,1747 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KASKADERZY | Tactical Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+    :root {
+        --bg-base: #0a0a0f;
+        --bg-surface: #15151f;
+        --bg-card: rgba(21, 21, 31, 0.95);
+        
+        --accent-red: #ff0844;
+        --accent-blue: #00d4ff;
+        --accent-gold: #ffd700;
+        --accent-green: #00ff88;
+        --accent-purple: #b537ff;
+        
+        --text-main: #ffffff;
+        --text-muted: #8892b0;
+        --border: rgba(100, 255, 218, 0.15);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        background: var(--bg-base);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        background-image: 
+            radial-gradient(circle at 20% 50%, rgba(255, 8, 68, 0.04) 0%, transparent 50%),
+            radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.04) 0%, transparent 50%),
+            linear-gradient(to right, rgba(100, 255, 218, 0.03) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(100, 255, 218, 0.03) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
+
+    h1, h2, h3 { font-family: 'Rajdhani', sans-serif; text-transform: uppercase; }
+
+    @keyframes fadeInUp {
+        from { opacity: 0; transform: translateY(30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes glow {
+        0%, 100% { box-shadow: 0 0 20px rgba(255, 8, 68, 0.3); }
+        50% { box-shadow: 0 0 30px rgba(255, 8, 68, 0.5); }
+    }
+
+    /* LOGIN */
+    #login-screen {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        padding: 20px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    #login-screen::before {
+        content: '';
+        position: absolute;
+        width: 600px;
+        height: 600px;
+        background: radial-gradient(circle, rgba(255, 8, 68, 0.15) 0%, transparent 70%);
+        top: -300px;
+        left: -300px;
+        animation: glow 4s ease-in-out infinite;
+    }
+
+    .login-box {
+        background: var(--bg-surface);
+        border: 2px solid var(--accent-red);
+        border-radius: 20px;
+        padding: 50px;
+        max-width: 450px;
+        width: 100%;
+        box-shadow: 0 25px 70px rgba(0,0,0,0.9), 0 0 40px rgba(255, 8, 68, 0.3);
+        position: relative;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+    }
+
+    .login-box::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+    }
+
+    .login-box h1 {
+        font-size: 52px;
+        letter-spacing: 4px;
+        text-align: center;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #fff 0%, var(--accent-red) 50%, var(--accent-blue) 100%);
+        background-size: 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .login-subtitle {
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 35px;
+    }
+
+    .input-box {
+        margin-bottom: 22px;
+    }
+
+    .input-box label {
+        display: block;
+        color: var(--accent-blue);
+        font-size: 12px;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .input-box input {
+        width: 100%;
+        padding: 16px 20px;
+        background: rgba(10, 10, 15, 0.8);
+        border: 2px solid var(--border);
+        border-radius: 10px;
+        color: #fff;
+        font-size: 15px;
+        transition: all 0.3s;
+    }
+
+    .input-box input:focus {
+        outline: none;
+        border-color: var(--accent-blue);
+        box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        background: rgba(10, 10, 15, 1);
+    }
+
+    .login-btn {
+        width: 100%;
+        padding: 18px;
+        background: linear-gradient(135deg, var(--accent-red), #cc0034);
+        border: none;
+        border-radius: 10px;
+        color: white;
+        font-size: 17px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-family: 'Rajdhani', sans-serif;
+    }
+
+    .login-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(255, 8, 68, 0.6);
+    }
+
+    #error-msg {
+        display: none;
+        color: var(--accent-red);
+        font-size: 13px;
+        margin-top: 18px;
+        text-align: center;
+        padding: 12px;
+        background: rgba(255, 8, 68, 0.1);
+        border-radius: 8px;
+        border: 1px solid rgba(255, 8, 68, 0.3);
+        font-weight: 600;
+    }
+
+    /* DASHBOARD */
+    #dashboard {
+        display: none;
+        grid-template-columns: 300px 1fr;
+        min-height: 100vh;
+    }
+
+    @media (max-width: 1024px) {
+        #dashboard { grid-template-columns: 1fr; }
+        .sidebar { border-right: none; border-bottom: 2px solid var(--border); }
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+        background: var(--bg-surface);
+        border-right: 2px solid var(--border);
+        padding: 40px 25px;
+        position: relative;
+    }
+
+    .sidebar::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180deg, rgba(255, 8, 68, 0.05) 0%, transparent 100%);
+        pointer-events: none;
+    }
+
+    .logo {
+        font-size: 46px;
+        letter-spacing: 4px;
+        text-align: center;
+        margin-bottom: 50px;
+        color: var(--accent-red);
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .logo i {
+        filter: drop-shadow(0 0 15px rgba(255, 8, 68, 0.6));
+    }
+
+    .nav-menu {
+        list-style: none;
+    }
+
+    .nav-item {
+        padding: 18px 20px;
+        margin-bottom: 10px;
+        border-radius: 12px;
+        cursor: pointer;
+        color: var(--text-muted);
+        font-size: 17px;
+        letter-spacing: 1.5px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        transition: all 0.3s;
+        border: 2px solid transparent;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .nav-item::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 0;
+        height: 100%;
+        background: linear-gradient(90deg, rgba(255, 8, 68, 0.2), transparent);
+        transition: width 0.3s;
+        z-index: 0;
+    }
+
+    .nav-item:hover::before { width: 100%; }
+
+    .nav-item i {
+        font-size: 20px;
+        width: 28px;
+        z-index: 1;
+    }
+
+    .nav-item span { z-index: 1; }
+
+    .nav-item:hover {
+        color: #fff;
+        transform: translateX(8px);
+        border-color: var(--border);
+    }
+
+    .nav-item.active {
+        background: rgba(255, 8, 68, 0.2);
+        color: #fff;
+        border-color: var(--accent-red);
+        box-shadow: 0 0 25px rgba(255, 8, 68, 0.3);
+    }
+
+    .nav-item.active i { color: var(--accent-red); }
+
+    /* MAIN */
+    .main-content {
+        padding: 45px;
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+        .main-content { padding: 25px; }
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { 
+        display: block;
+        animation: fadeInUp 0.5s ease;
+    }
+
+    .page-header {
+        margin-bottom: 40px;
+        padding-bottom: 22px;
+        border-bottom: 2px solid var(--border);
+    }
+
+    .page-title {
+        font-size: 56px;
+        letter-spacing: 3px;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #fff 0%, var(--accent-blue) 50%, var(--accent-red) 100%);
+        background-size: 200%;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        line-height: 1.2;
+    }
+
+    .page-subtitle {
+        color: var(--text-muted);
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    /* MAP SELECTOR */
+    .map-selector {
+        display: flex;
+        gap: 18px;
+        margin-bottom: 35px;
+        flex-wrap: wrap;
+    }
+
+    .map-btn {
+        padding: 14px 28px;
+        background: var(--bg-card);
+        border: 2px solid var(--border);
+        border-radius: 12px;
+        color: var(--text-muted);
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        font-family: 'Rajdhani', sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .map-btn:hover {
+        border-color: var(--accent-blue);
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 20px rgba(0, 212, 255, 0.3);
+    }
+
+    .map-btn.active {
+        background: linear-gradient(135deg, var(--accent-red), #cc0034);
+        border-color: var(--accent-red);
+        color: #fff;
+        box-shadow: 0 5px 25px rgba(255, 8, 68, 0.4);
+    }
+
+    /* TACTICS GRID */
+    .tactics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+        gap: 28px;
+    }
+
+    @media (max-width: 768px) {
+        .tactics-grid { grid-template-columns: 1fr; }
+    }
+
+    .tactic-card {
+        background: var(--bg-card);
+        border: 2px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        position: relative;
+    }
+
+    .tactic-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(255, 8, 68, 0.03), rgba(0, 212, 255, 0.03));
+        opacity: 0;
+        transition: opacity 0.4s;
+    }
+
+    .tactic-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .tactic-card:hover::before { opacity: 1; }
+
+    .ct-side:hover { border-color: var(--accent-blue); }
+    .t-side:hover { border-color: var(--accent-red); }
+
+    .tactic-header {
+        padding: 26px;
+        background: rgba(0, 0, 0, 0.4);
+        border-bottom: 2px solid var(--border);
+        position: relative;
+    }
+
+    .tactic-header::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 5px;
+        height: 100%;
+    }
+
+    .ct-side .tactic-header::before { background: var(--accent-blue); }
+    .t-side .tactic-header::before { background: var(--accent-red); }
+
+    .tactic-title {
+        font-size: 26px;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        letter-spacing: 1.5px;
+    }
+
+    .ct-side .tactic-title { color: var(--accent-blue); }
+    .t-side .tactic-title { color: var(--accent-red); }
+
+    .tactic-meta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .meta-tag {
+        font-size: 11px;
+        padding: 6px 12px;
+        background: rgba(100, 255, 218, 0.1);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        color: var(--accent-green);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 700;
+    }
+
+    .tactic-body {
+        padding: 28px;
+    }
+
+    .tactic-desc {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin-bottom: 25px;
+        line-height: 1.7;
+        padding-left: 16px;
+        border-left: 4px solid var(--border);
+        font-style: italic;
+    }
+
+    .player-section {
+        margin-bottom: 20px;
+        background: rgba(0, 0, 0, 0.3);
+        padding: 16px;
+        border-radius: 10px;
+        border-left: 3px solid var(--accent-purple);
+    }
+
+    .player-name {
+        font-weight: 700;
+        color: var(--accent-gold);
+        text-transform: uppercase;
+        font-size: 14px;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .player-name i {
+        color: var(--accent-purple);
+        font-size: 12px;
+    }
+
+    .player-task {
+        font-size: 14px;
+        color: #ccd6f6;
+        line-height: 1.7;
+        padding-left: 20px;
+    }
+
+    .timing-section {
+        background: rgba(0, 255, 136, 0.08);
+        padding: 16px;
+        border-radius: 10px;
+        margin-top: 20px;
+        border: 1px solid rgba(0, 255, 136, 0.2);
+    }
+
+    .timing-section h4 {
+        color: var(--accent-green);
+        font-size: 14px;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .timing-section ul {
+        list-style: none;
+        padding-left: 0;
+    }
+
+    .timing-section li {
+        font-size: 13px;
+        color: #ccd6f6;
+        margin-bottom: 6px;
+        padding-left: 20px;
+        position: relative;
+    }
+
+    .timing-section li::before {
+        content: '⏱';
+        position: absolute;
+        left: 0;
+    }
+
+    .utility-box {
+        background: rgba(0, 212, 255, 0.08);
+        padding: 16px;
+        border-radius: 10px;
+        margin-top: 20px;
+        border: 1px solid rgba(0, 212, 255, 0.2);
+    }
+
+    .utility-box h4 {
+        color: var(--accent-blue);
+        font-size: 14px;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .utility-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .utility-item {
+        background: rgba(0, 0, 0, 0.4);
+        padding: 8px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #ccd6f6;
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .utility-item i {
+        color: var(--accent-blue);
+        font-size: 12px;
+    }
+
+    .highlight {
+        color: var(--accent-gold);
+        font-weight: 700;
+    }
+
+    .important-note {
+        background: rgba(255, 8, 68, 0.1);
+        padding: 14px;
+        border-radius: 8px;
+        margin-top: 18px;
+        border-left: 4px solid var(--accent-red);
+        font-size: 14px;
+        color: #ccd6f6;
+        line-height: 1.6;
+    }
+
+    .important-note strong {
+        color: var(--accent-red);
+        text-transform: uppercase;
+        font-size: 12px;
+        letter-spacing: 1px;
+    }
+
+    /* MAP CONTENT */
+    .map-content {
+        display: none;
+    }
+
+    .map-content.active {
+        display: block;
+        animation: fadeInUp 0.6s ease;
+    }
+
+    .side-section {
+        margin-bottom: 50px;
+    }
+
+    .side-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 30px;
+        padding-bottom: 16px;
+        border-bottom: 2px solid var(--border);
+    }
+
+    .side-header h2 {
+        font-size: 38px;
+        letter-spacing: 2px;
+    }
+
+    .side-badge {
+        padding: 8px 16px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .badge-ct {
+        background: var(--accent-blue);
+        color: #000;
+    }
+
+    .badge-t {
+        background: var(--accent-red);
+        color: #fff;
+    }
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+    <div class="login-box">
+        <h1>KASKADERZY</h1>
+        <p class="login-subtitle">⚡ Tactical Hub ⚡</p>
+        <div class="input-box">
+            <label><i class="fa-solid fa-user"></i> Login</label>
+            <input type="text" id="username" placeholder="Wpisz login">
+        </div>
+        <div class="input-box">
+            <label><i class="fa-solid fa-lock"></i> Hasło</label>
+            <input type="password" id="password" placeholder="Wpisz hasło">
+        </div>
+        <button class="login-btn" onclick="login()">
+            <i class="fa-solid fa-right-to-bracket"></i> Zaloguj
+        </button>
+        <div id="error-msg">⚠️ Nieprawidłowe dane logowania!</div>
+    </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard">
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fa-solid fa-skull-crossbones"></i>
+            KASKADERZY
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item active" onclick="switchTab('tactics', this)">
+                <i class="fa-solid fa-crosshairs"></i>
+                <span>Taktyki</span>
+            </li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <div id="tactics" class="tab-content active">
+            <div class="page-header">
+                <h1 class="page-title">KASKADERZY | ARMY.GG</h1>
+                <p class="page-subtitle">Poniej macie całą rozpiske taktyk na mecze</p>
+            </div>
+
+            <div class="map-selector">
+                <button class="map-btn active" onclick="switchMap('inferno', this)">
+                    <i class="fa-solid fa-fire"></i> Inferno
+                </button>
+                <button class="map-btn" onclick="switchMap('dust2', this)">
+                    <i class="fa-solid fa-sun"></i> Dust 2
+                </button>
+                <button class="map-btn" onclick="switchMap('nuke', this)">
+                    <i class="fa-solid fa-radiation"></i> Nuke
+                </button>
+            </div>
+
+            <!-- INFERNO -->
+            <div id="inferno" class="map-content active">
+                
+                <!-- CT SIDE -->
+                <div class="side-section">
+                    <div class="side-header">
+                        <h2>CT Side</h2>
+                        <span class="side-badge badge-ct">Obrona</span>
+                    </div>
+                    <div class="tactics-grid">
+                        
+                        <div class="tactic-card ct-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-shield"></i>
+                                    Default Setup 3-2
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Standard</span>
+                                    <span class="meta-tag">Safe</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Podstawowe ustawienie zapewniające balans i możliwość szybkiej rotacji. 3 graczy na A, 2 na B. Skupiamy się na zbieraniu info i reagowaniu.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/B Anchor)</div>
+                                    <div class="player-task">
+                                        Trzymasz <span class="highlight">New Box/Coffins</span>. Jesteś fundamentem obrony B. Rzucasz delayed utility - smoke banana dokładnie na 0:35, następnie molotov na car gdy smoke opada (0:30). Komunikujesz z Olbrychem o utility timingu. Nie wychodź z pozycji - twoja rola to przetrwać i dać info. Przy ruchu B calluj: "Ilu weszło, skąd, jakie utility zużyli".
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (B Support)</div>
+                                    <div class="player-task">
+                                        Pozycja <span class="highlight">First/Second Orange</span> lub aggressive car. Pomaga Qali trzymać B. Masz molotov na logs - rzucasz gdy słyszysz footsteps banana (0:50-0:40). Po zużyciu utility spadasz do Qali na site. Przy execute B: próbuj złapać 1 fraga i natychmiast spadaj - nie siedzisz sam.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (AWP/Mid)</div>
+                                    <div class="player-task">
+                                        Kontrolujesz mid z <span class="highlight">arch/top mid</span>. Strategia: peek → shoot → hide. Nie trzymaj długo angle - strzelasz i natychmiast chowasz się za ścianę. Szukasz early pick na mid. Przy info "B pressure" - spadasz coffins pomóc. Przy "A execute" - spadasz short/pit. Survival > frag - AWP jest za cenny żeby go tracić.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Short/Support)</div>
+                                    <div class="player-task">
+                                        Trzymasz <span class="highlight">short A</span>. Jesteś asekuracją dla AWPa. Masz zawsze 2x flash + smoke + HE. Gdy Sxwh peekuje mid, rzucasz mu pop-flash nad okno (timing 0:45). Przy apps pressure - spadasz balcony i rzucasz flash na short dla Fnighta. Słuchasz callów IGL o rotację.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Apps/A Anchor)</div>
+                                    <div class="player-task">
+                                        Siedzisz <span class="highlight">apps/pit</span>. Grasz pasywnie - cały czas słuchasz apps. Masz molotov gotowy na boiler. Gdy usłyszysz kroki apps (0:50-0:40): natychmiast rzucasz molly boiler i calluj "Apps push!". Spadasz na balcony/site i dajesz info ile ich weszło. Przy B execute - zostań A sam i holduj site z pit.
+                                    </div>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Kluczowe Utility</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Banana (0:35)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Car (0:30)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Logs (0:45)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Boiler (on sound)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Mid (dla AWP)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Ważne:</strong> Komunikacja jest kluczowa. Qali decyduje o rotacjach. Przy info "3+ B" - A gracze natychmiast rotują CT spawn. Przy "Apps smoke + utility" - B gracze przygotowują się do rotacji.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tactic-card ct-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    Banana Aggression
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Aggressive</span>
+                                    <span class="meta-tag">High Risk</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Wczesna agresja na banana. Przejmujemy kontrolę, szukamy fraga i rotujemy 4 na A. Używamy gdy przeciwnik gra slow default.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Flash Support)</div>
+                                    <div class="player-task">
+                                        Na starcie rundy (0:52) biegniesz B site i rzucasz <span class="highlight">flash nad budynkiem</span> na banana. Timing musi być perfekcyjny - flash leci dokładnie gdy Olbrych i Qali są przy car. Po flashu spadasz arch i pilnujesz rotacji.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (Molly + Entry Support)</div>
+                                    <div class="player-task">
+                                        Biegniesz banana (0:52), przy car rzucasz <span class="highlight">molotov logs</span>. Wchodzisz DRUGI za Olbrychem - jesteś trade fragger. Jeśli Olbrych zabije 1-2 T i przeżyje: zostajecie na banana (Olbrych sandbags, Ty half banana). Jeśli Olbrych zginie: natychmiast tradeuj i cofajcie się.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (Entry Fragger)</div>
+                                    <div class="player-task">
+                                        Po flashu Frostnika <span class="highlight">wylatujesz za car</span>. Sprawdzasz prawą stronę banana (sandbags → logs). Szukasz fraga. Jeśli zabijesz 1-2: zostań sandbags i holduj. Jeśli Cię zabiją - nie problem, Qali traduje. Komunikuj: "Zabiłem 1, zostaję" albo "Umieram, traduj!".
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT + SXWH (Rotacja A)</div>
+                                    <div class="player-task">
+                                        Gdy usłyszycie "Zabiliśmy 2 B, zostajemy banana": <span class="highlight">natychmiast setup 4-1</span>. Fnight apps, Sxwh pit AWP, Frostnik short, jeden CT. Przy stracie gracza B: Sxwh rotuje CT pomóc retake.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Timing Breakdown</h4>
+                                    <ul>
+                                        <li>0:52 - Frostnik flash banana + Olbrych/Qali push</li>
+                                        <li>0:52 - Qali molly logs</li>
+                                        <li>0:51 - Olbrych za car, czyści banana</li>
+                                        <li>0:50 - Decyzja: zostajemy lub spadamy</li>
+                                        <li>0:48 - Rotacja A graczy do 4-1 setup</li>
+                                    </ul>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Uwaga:</strong> Jeśli stracimy 2 graczy na banana - natychmiast stack A i oddajemy B. Lepiej stracić site niż 3 graczy. Qali calluj moment spadania: "Spadamy B, stack A!".
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tactic-card ct-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-rotate"></i>
+                                    B Site Retake Protocol
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Retake</span>
+                                    <span class="meta-tag">Coordination</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Profesjonalne odbicie B. NIE wchodzimy pojedynczo. Zbieramy się, rzucamy utility i synchronicznie czyścimy site.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/Smoke Caller)</div>
+                                    <div class="player-task">
+                                        Koordinujesz retake. Calluj: "Zbieramy CT, czekamy na wszystkich". Gdy zespół gotowy (min 3 graczy): <span class="highlight">"Smoke church i banana, za 3...2...1... GO!"</span>. Rzucasz smoke church (ruiny). Wchodzisz CT entrance, czyścisz new box → first orange. Komunikuj co jest clear.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Utility + Flash)</div>
+                                    <div class="player-task">
+                                        Zbierasz się CT spawn. Masz smoke + 2x flash. Rzucasz <span class="highlight">smoke banana</span> (od strony coffins - odcina escape). Następnie 2x flash nad dach B (jeden przed wejściem CT, drugi przed wejściem coffins). Wchodzisz z coffins side, czyścisz coffins → dark.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (AWP Cover)</div>
+                                    <div class="player-task">
+                                        Przy retake zostań <span class="highlight">CT spawn/arch</span> z AWP. Trzymaj long angle na banana - nie wpuszczaj nikogo. Jeśli widzisz T uciekającego banana: strzelaj. Jeśli masz rifle: wchodź z Qali CT side jako third man.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Entry Retake)</div>
+                                    <div class="player-task">
+                                        Wchodzisz PIERWSZY po flashach. Coffins entrance, pełna prędkość. Sprawdzasz coffins → dark → site. Komunikuj: "Clear coffins", "One dark!". Nie bój się umrzeć - jesteś entry, team traduje.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (Trade/Refrag)</div>
+                                    <div class="player-task">
+                                        Wchodzisz za Fnightem. Jeśli zginie - natychmiast tradeuj. Czyścisz second orange → site. Przy znalezieniu bomby: calluj pozycję i czy jest ktoś przy plancie.
+                                    </div>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Retake Utility Kit</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Church (Qali)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Banana (Frostnik)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Roof x2 (Frostnik)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Default Plant (jeśli ktoś ma)</span>
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Execution Flow</h4>
+                                    <ul>
+                                        <li>Zbieramy się CT spawn (3-5 graczy)</li>
+                                        <li>Qali daje znak "Retake B, za 3...2...1"</li>
+                                        <li>Smoke church + smoke banana (jednocześnie)</li>
+                                        <li>Flash #1 nad dach</li>
+                                        <li>Fnight wylatuje coffins</li>
+                                        <li>Flash #2 nad dach (Fnight już na site)</li>
+                                        <li>Olbrych + Qali wchodzą, Sxwh cover</li>
+                                        <li>Czyścimy site metodycznie, komunikacja non-stop</li>
+                                    </ul>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Kluczowe:</strong> NIE wchodzimy solo. Lepiej czekać 5 sekund na zespół niż umrzeć pojedynczo. Po wejściu komunikacja jest non-stop: "Clear new box", "One first orange low HP", "Planting default". Każdy gracz musi callować co czyści.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- T SIDE INFERNO -->
+                <div class="side-section">
+                    <div class="side-header">
+                        <h2>T Side</h2>
+                        <span class="side-badge badge-t">Atak</span>
+                    </div>
+                    <div class="tactics-grid">
+                        
+                        <div class="tactic-card t-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-bomb"></i>
+                                    B Execute - Banana Control
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Execute</span>
+                                    <span class="meta-tag">High Success</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Najpewniejsze execute na B. Najpierw przejmujemy kontrolę banana, setupujemy się, potem pełne utility execute. Wymaga cierpliwości ale wysoka skuteczność.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/Smoke Caller)</div>
+                                    <div class="player-task">
+                                        Na starcie calluj: <span class="highlight">"B execute, banana control first"</span>. Biegniesz banana z teamem. Przy car rzucasz molotov sandbags (0:45). Pomaga przejąć banana do half. Setupujesz się car side. Na 0:25 dajesz znak: "Smoke CT i coffins, za 3...2...1... GO!". Rzucasz <span class="highlight">smoke CT</span>. Po execute wchodzisz drugi za Olbrychem - tradeuj każdego kto go zabije. Post-plant: holduj banana.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Utility Master)</div>
+                                    <div class="player-task">
+                                        Idziesz banana z teamem. Przy kontroli banana rzucasz <span class="highlight">smoke car</span> (0:45) - pomaga bezpiecznie przejąć pozycję. Setupujesz się logs/mid banana. Na execute (0:25) rzucasz <span class="highlight">smoke coffins</span>. Następnie pop-flash nad dach B. Po wejściu na site ZOSTAŃ banana lurk - to kluczowe! Siedzisz half banana i zabijasz rotację z CT. Komunikuj: "Jeden CT rotuje, zabiłem" lub "Dwóch idzie, potrzebuję pomoc".
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (First Entry)</div>
+                                    <div class="player-task">
+                                        Setupujesz się car side z Qali. Masz molotov - na execute (0:25) rzucasz <span class="highlight">molly dark spot</span> (pod new box). Po flashu Frostnika <span class="highlight">WYLATUJESZ PIERWSZY</span> - pełna prędkość za car na site. Sprawdzasz sandbags → car → new box. Szukasz fraga. Cel: otworzyć site i ściągnąć na siebie celowniki. Komunikuj: "Zabiłem jednego new box" lub "Umieram site, traduj!". Post-plant: site/first orange.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Second Entry)</div>
+                                    <div class="player-task">
+                                        Setupujesz się logs side z Frostnikiem. Na execute wchodzisz zaraz po Olbrychu - czyścisz coffins side (coffins → dark → first orange). Jesteś trade fragger dla Olbrycha. Post-plant: coffins headglitch - najlepsza pozycja na B.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (AWP Lurk/Cover)</div>
+                                    <div class="player-task">
+                                        NIE idziesz banana! Zostań <span class="highlight">T spawn/mid</span> z AWP. Pilnuj tyłów - zabijaj CT flankujących. Gdy zespół wchodzi B (0:25): przesuń się mid/arch i trzymaj CT connector. Nie wpuszczaj rotacji na site. Post-plant: arch/CT long angle z AWP - kluczowa pozycja.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Timing Breakdown</h4>
+                                    <ul>
+                                        <li>0:50-0:45 - Cały team banana, kontrola do half (smoke car, molly sandbags)</li>
+                                        <li>0:45-0:30 - Setup: Qali+Olbrych car, Fnight+Frostnik logs, Sxwh T spawn</li>
+                                        <li>0:30 - Qali call: "Execute za 5 sekund"</li>
+                                        <li>0:25 - Smoke CT (Qali) + Smoke Coffins (Frostnik) JEDNOCZEŚNIE</li>
+                                        <li>0:24 - Molly dark (Olbrych)</li>
+                                        <li>0:23 - Flash over roof (Frostnik)</li>
+                                        <li>0:22 - Olbrych entry + Qali+Fnight za nim</li>
+                                        <li>0:20-0:15 - Clear site, plant dla coffins</li>
+                                    </ul>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Required Utility</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke CT (Qali)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Coffins (Frostnik)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Car (Frostnik - control)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Dark (Olbrych)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Sandbags (Qali - control)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Roof (Frostnik)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Post-Plant Setup:</strong> Coffins: Fnight + Qali (headglitch), Banana: Frostnik (half banana), CT Watch: Sxwh (arch z AWP), Site: Olbrych (first orange). Jeśli Frostnik zabije rotację banana - calluj "Banana clear" i dołącz do teamu coffins.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tactic-card t-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-fire-flame-curved"></i>
+                                    A Apps Blitz
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Fast Execute</span>
+                                    <span class="meta-tag">Aggressive</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Szybkie, brutalne uderzenie A przez apps. Kombinacja utility wall + speed. Używamy gdy CT gra standard 3-2 i spodziewają się slow play.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/Utility Coordinator)</div>
+                                    <div class="player-task">
+                                        Call na starcie: <span class="highlight">"A apps fast, rush 0:40"</span>. Biegniesz apps z teamem. Top apps rzucasz <span class="highlight">smoke arch</span> (0:42). Setupujesz się boiler z Fnightem. Na GO (0:30): rzucasz <span class="highlight">smoke CT</span>. Wchodzisz TRZECI (za Fnight i Olbrych) - tradeuj fragi. Post-plant: short control.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Apps Entry)</div>
+                                    <div class="player-task">
+                                        Biegniesz apps PIERWSZY. Full speed. Top apps czekasz na smoke arch. Na execute <span class="highlight">wylatujesz balcony</span> - suicide mission ale krytyczna. Rzucasz molotov pit w locie, wylatujesz balcony i sprawdzasz pit → balcony → site. Ściągasz wszystkie celowniki. Często zginiesz ale to normalne - otwierasz site. Komunikuj szybko: "Jeden pit!", "Dwóch site!".
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (Second Entry Short)</div>
+                                    <div class="player-task">
+                                        Idziesz z teamem apps, ale na execute <span class="highlight">rozdzielamy się</span>. Ty idziesz short z Frostnikiem. Po smoke arch (0:42): push short. Na execute (0:30): flash short (dla siebie) i wbiegasz A short. Sprawdzasz short → truck → site. Wchodzisz równocześnie z Fnightem (on balcony, ty short) - CT są w crossfire. Post-plant: pit/balcony.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Short Support)</div>
+                                    <div class="player-task">
+                                        Idziesz short z Olbrychem. Masz 2x flash + smoke. Po smoke arch: kontrola short. Na execute rzucasz <span class="highlight">2x pop-flash</span> short (jeden dla Olbrycha, drugi na site). Wchodzisz trzeci short, czyścisz pozostałości. Post-plant: graveyard/short watch.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (Mid Control/Lurk)</div>
+                                    <div class="player-task">
+                                        Nie idziesz apps! <span class="highlight">Solo mid</span>. Na starcie kontrola mid, szukasz pick. Gdy zespół executuje A (0:30): trzymaj arch/mid. Nie wpuszczaj rotacji B. Zabijaj CT rotujących. Post-plant: arch z AWP - najważniejsza pozycja, trzymasz retake path.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Speed Execute Timeline</h4>
+                                    <ul>
+                                        <li>0:50 - Call "A apps fast", wszyscy rush apps (oprócz Sxwh mid)</li>
+                                        <li>0:42 - Top apps, Qali smoke arch</li>
+                                        <li>0:40 - Olbrych+Frostnik rozdzielają się short</li>
+                                        <li>0:35 - Setup: Fnight+Qali boiler, Olbrych+Frostnik short</li>
+                                        <li>0:30 - Execute! Smoke CT, molly pit, 2x flash short</li>
+                                        <li>0:29 - Fnight balcony + Olbrych short RÓWNOCZEŚNIE</li>
+                                        <li>0:25 - Clear site, plant default</li>
+                                    </ul>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Utility Loadout</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Arch (Qali - 0:42)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke CT (Qali - 0:30)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Pit (Fnight - execute)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Short x2 (Frostnik - execute)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Short (Olbrych - self flash)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Split Synchronization:</strong> Kluczem jest równoczesne wejście. Fnight balcony i Olbrych short muszą wbiec w tym samym momencie (0:29). CT nie może patrzeć w 2 miejsca. Qali calluj: "Apps GO, Short GO!" - jeden call, równoczesne wejście.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tactic-card t-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-ghost"></i>
+                                    Fake A → Quick B
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Fake</span>
+                                    <span class="meta-tag">Mind Game</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Najlepsza taktyka na rotację CT. Pokazujemy pełne A pressure z utility, CT rotują - uderzamy B z 5 graczy vs 1-2. Wymaga dyscypliny (CICHY banana run).</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Fake Master Apps)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">SOLO apps</span> - robisz show dla CT. Biegnij apps (0:50), top apps zbij szyby knife'em (GŁOŚNO). Burst z AK w powietrze (3-5 strzałów). Rzuć <span class="highlight">smoke short</span> + molotov balcony. Rzuć HE na site. Rób maksymalny hałas - CT musi słyszeć "full A execute". Po zużyciu utility (0:35): CICHO spadaj T spawn, biegni banana i dołącz do teamu. Lurk banana post-execute - zabijasz rotację.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (Fake AWP Mid)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Mid pressure</span>. Peek mid (0:50), strzał z AWP (może strzelić w powietrze albo szukać pick). Rzuć <span class="highlight">smoke arch</span>. Może peek przez smoke (1 strzał i chowaj). CT myśli "AWP mid + apps pressure = A split incoming". Po fake (0:40): spada T spawn, pilnuje tyłów. Post-execute: dołącz arch/CT z AWP - trzymaj rotację.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/B Execute Caller)</div>
+                                    <div class="player-task">
+                                        Podczas gdy Fnight i Sxwh robią fake (0:50-0:40): ty + Olbrych + Frostnik <span class="highlight">CICHO biegniecie banana</span>. SHIFT w kluczowych miejscach (przy car). Zatrzymujecie się top banana (przed sandbags). Czekasz aż fake się kończy (0:35). Call: <span class="highlight">"B execute ZA 3...2...1...GO!"</span>. Rzucasz smoke CT. Entry drugi (za Olbrychem). Post-plant: banana hold.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Silent Utility)</div>
+                                    <div class="player-task">
+                                        CICHY banana run z Qali i Olbrychem. Top banana setup. Na execute: <span class="highlight">smoke coffins + flash over roof</span>. Wchodzisz trzeci, czyścisz coffins side. Post-execute: ZOSTAŃ banana lurk z Fnightem - zabijajcie rotację. Komunikuj: "Dwóch rotuje banana, potrzebuję help".
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (B Entry)</div>
+                                    <div class="player-task">
+                                        CICHY banana run. Top banana setup z teamem. Na execute (0:35): <span class="highlight">molly dark</span>, potem po flashu WLATUJESZ PIERWSZY. Full speed car → site. Często będzie tylko 1 CT na B (reszta zrotowała A). Easy site take. Post-plant: site/first orange.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Fake → Execute Flow</h4>
+                                    <ul>
+                                        <li>0:50 - FAKE START: Fnight apps hałas + Sxwh AWP mid strzał</li>
+                                        <li>0:50 - SILENT: Qali, Olbrych, Frostnik banana (shift)</li>
+                                        <li>0:48 - Fnight: smoke short, molly balcony, HE site</li>
+                                        <li>0:46 - Sxwh: smoke arch, peek shot</li>
+                                        <li>0:40 - Banana team: stop top banana, czekaj</li>
+                                        <li>0:38 - CT rotują A (słyszą utility)</li>
+                                        <li>0:35 - REAL EXECUTE B: smoke CT, smoke coffins, molly dark, flash</li>
+                                        <li>0:34 - Olbrych entry, 5v1 lub 5v2 na B</li>
+                                        <li>0:30 - Plant, Fnight + Frostnik banana lurk</li>
+                                    </ul>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Fake Utility (Apps/Mid)</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Short (Fnight)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Balcony (Fnight)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-bomb"></i> HE Site (Fnight)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Arch (Sxwh)</span>
+                                    </div>
+                                    <h4 style="margin-top: 15px;"><i class="fa-solid fa-fire"></i> Real Execute Utility (B)</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke CT (Qali)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Coffins (Frostnik)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Dark (Olbrych)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Roof (Frostnik)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>UWAGA:</strong> Banana team: ZERO dźwięku podczas fake. Jeden strzał albo footstep i CT wie że to fake. Shift w kluczowych miejscach. Fnight: zużyj CAŁE utility apps - musi wyglądać jak real execute. Po fake natychmiast (0:35) biegni banana dołączyć.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- DUST 2 -->
+            <div id="dust2" class="map-content">
+                
+                <!-- CT SIDE DUST 2 -->
+                <div class="side-section">
+                    <div class="side-header">
+                        <h2>CT Side - Dust 2</h2>
+                        <span class="side-badge badge-ct">Obrona</span>
+                    </div>
+                    <div class="tactics-grid">
+                        
+                        <div class="tactic-card ct-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-shield"></i>
+                                    Default 2-1-2 Control
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Standard</span>
+                                    <span class="meta-tag">Balanced</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Klasyczne ustawienie Dust 2: 2 long, 1 mid AWP, 2 B. Zapewnia control i szybką rotację.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (Long A)</div>
+                                    <div class="player-task">
+                                        Trzymasz <span class="highlight">long doors/corner</span>. Grasz defensywnie - nie push solo. Przy T pressure long: spadaj pit, rzuć <span class="highlight">smoke long</span>, calluj ile ich jest. Komunikuj z Fnightem o rotacji. Post-contact: pit hold albo rotacja B.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (A Site/Goose)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Goose/elevator/ramp</span> rotation. Pomaga long i short. Przy long pressure: pomóż Qali (crossfire long). Przy cat pressure: spadaj short. Masz <span class="utility">flash long</span> dla Qali. Flexible position - reaguj na info.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (AWP Mid)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Top mid/double doors</span> z AWP. Peek doors (0:50), szukaj pick. Strzelasz i chowasz. Przy info "cat rush": spadaj short help. Przy "B rush": rotuj CT → B. Survival kluczowy - AWP nie może zginąć za darmo.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (B Window)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">B window</span>. Kontrola mid doors (crossfire z AWP). Na 0:40 rzuć <span class="utility">smoke mid doors</span> - blokuj cat. Słuchaj tuneli. Przy B rush: calluj, spadaj site i molly door.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (B Site)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">B plat/car/back site</span>. Trzymaj site, słuchaj tuneli. Przy rush: rzuć <span class="utility">molly door</span>, spadaj z Frostnikiem CT i retake. Nie umieraj za darmo - daj info i rotate.
+                                    </div>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Standard Utility</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Long (Qali - defensive)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Mid Doors (Frostnik - 0:40)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly B Door (Olbrych - rush)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Long (Fnight - support)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Rotacja:</strong> Przy "3+ B tunnels": Qali + Fnight rotują CT → B. Sxwh zostaje mid watch. Przy "Long execute A": Frostnik + Olbrych rotują CT → A, jeden zostaje CT watch retake path.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tactic-card ct-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-bolt"></i>
+                                    Long Door Aggression
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Aggressive</span>
+                                    <span class="meta-tag">Read Play</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Push long na starcie. Szukamy early pick i info. Ryzykowne ale może zdestabilizować T execute.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI + FNIGHT (Double Push)</div>
+                                    <div class="player-task">
+                                        Start rundy (0:53): obaj rushujecie long doors. <span class="highlight">Flash long doors</span> (Fnight) i wylatujecie. Qali pierwszy, Fnight trade. Szukacie fraga. Po kill (1-2 T): Qali zostaje corner, Fnight rotuje A site. Po stracie gracza: obaj spadają pit/site. <span class="highlight">KOMUNIKACJA KLUCZOWA</span> - calluj natychmiast "Kill 2 long, zostajemy" lub "Umieram, spadamy".
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (Mid Cover)</div>
+                                    <div class="player-task">
+                                        Podczas long push <span class="highlight">trzymaj mid/cat agresywnie</span>. Jeśli T push cat (bo wiedzą że long aggro): zabijesz ich od tyłu. Jeśli long push sukces: zostań mid, mamy 4-1 favor.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Timing</h4>
+                                    <ul>
+                                        <li>0:53 - Qali + Fnight rush long doors</li>
+                                        <li>0:52 - Flash long (Fnight), wylatują</li>
+                                        <li>0:51 - Engagement, szukają fraga</li>
+                                        <li>0:50 - Decyzja: zostajemy (1-2 kill) lub spadamy (contact 3+)</li>
+                                    </ul>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Risk Management:</strong> Używamy tylko gdy czujemy slow T play albo czytamy long execute. Jeśli tracimy 1 gracza bez trade - natychmiast stack B (4-1) i oddajemy A pressure.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- T SIDE DUST 2 -->
+                <div class="side-section">
+                    <div class="side-header">
+                        <h2>T Side - Dust 2</h2>
+                        <span class="side-badge badge-t">Atak</span>
+                    </div>
+                    <div class="tactics-grid">
+                        
+                        <div class="tactic-card t-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-bomb"></i>
+                                    A Long Control → Execute
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Execute</span>
+                                    <span class="meta-tag">Map Control</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Standardowe A przez long. Bierzemy kontrolę long, setupujemy się, pełne utility execute.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/Smoke)</div>
+                                    <div class="player-task">
+                                        Call: <span class="highlight">"Long control, A execute"</span>. Na starcie (0:50) rzuć <span class="utility">smoke cross</span> (blokuje CT AWP). Push long do pit/corner z teamem. Setup pit (0:30). Execute: rzuć <span class="utility">smoke CT</span> + <span class="utility">smoke ninja</span>. Wejdź drugi za Olbrychem. Post-plant: long hold.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (Entry Long)</div>
+                                    <div class="player-task">
+                                        Push long z teamem. Setup pit/corner. Execute (0:30): po <span class="utility">2x flash long</span> (Frostnik) <span class="highlight">WLATUJESZ PIERWSZY</span>. Sprawdzasz site: ramp → goose → ninja. Entry job. Post-plant: goose/elevator.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Flash + Support)</div>
+                                    <div class="player-task">
+                                        Long control z teamem. Setup corner z <span class="utility">2x flash</span>. Execute: <span class="highlight">flash long #1</span> (Olbrych wchodzi), 1s delay <span class="highlight">flash long #2</span> (Qali + reszta wchodzi). Wchodzisz trzeci, czyść pozostałości. Post-plant: long.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Cat Pressure/Split)</div>
+                                    <div class="player-task">
+                                        NIE idziesz long! <span class="highlight">Solo cat/mid</span>. Kontrola cat (0:45). Na long execute (0:30): push cat agresywnie, <span class="utility">flash cat</span> i wbiegnij short. CT są w crossfire (long + short). Post-plant: short control.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (AWP Long Cover)</div>
+                                    <div class="player-task">
+                                        Long control z teamem. Setup <span class="highlight">pit z AWP</span>. Podczas execute ZOSTAŃ pit - long angle cover. Nie wchodzisz site. Po plancie: trzymaj CT/long retake path z AWP.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Execute Flow</h4>
+                                    <ul>
+                                        <li>0:50 - Smoke cross, push long (4 graczy), Fnight cat solo</li>
+                                        <li>0:45 - Kontrola long do pit/corner, Fnight kontrola cat</li>
+                                        <li>0:35 - Setup: Sxwh pit AWP, Olbrych+Qali+Frostnik corner</li>
+                                        <li>0:30 - Execute: Smoke CT, smoke ninja (Qali)</li>
+                                        <li>0:29 - Flash long x2 (Frostnik)</li>
+                                        <li>0:28 - Olbrych entry long + Fnight entry short (split)</li>
+                                        <li>0:25 - Clear site, plant dla long</li>
+                                    </ul>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Required Utility</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Cross (Qali - 0:50)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke CT (Qali - execute)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Ninja (Qali - execute)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Long x2 (Frostnik)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Cat (Fnight - split)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Split Timing:</strong> Olbrych long entry i Fnight cat entry muszą wejść RÓWNOCZEŚNIE (0:28). Qali calluj: "Long GO, Cat GO!" - synchronizacja kluczowa.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tactic-card t-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-fire-flame-curved"></i>
+                                    B Tunnels Rush
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Rush</span>
+                                    <span class="meta-tag">Fast</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Szybki rush B przez tunele. Overwhelming force. Używamy na anti-eco lub zaskoczenie.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/Call)</div>
+                                    <div class="player-task">
+                                        Call: <span class="highlight">"B rush, full speed!"</span>. Wszyscy tunele (0:53). Przy exit tuneli rzuć <span class="utility">smoke window</span> (w locie). Wchodzisz trzeci/czwarty. Post-plant: window watch (mimo smoke).
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (First Entry)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">PIERWSZY przez drzwi</span>. Full speed, zero wahania. Po <span class="utility">flash</span> (Frostnik) wylatujesz. Sprawdzasz car → plat → back site. Często zginiesz ale otwierasz site. Komunikuj szybko pozycje CT.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Flash + Second)</div>
+                                    <div class="player-task">
+                                        Biegniesz za Olbrychem. Przy exit tuneli <span class="utility">flash przez drzwi</span>. Wchodzisz drugi, tradeuj Olbrycha. Czyść plat/back site. Post-plant: plat headglitch.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Third Entry)</div>
+                                    <div class="player-task">
+                                        Trzeci przez drzwi. Czyść window side (mimo smoke możliwy CT). Pomóż clear site. Post-plant: closet/back site.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (Lurk Mid/Cover)</div>
+                                    <div class="player-task">
+                                        NIE idziesz tunele! <span class="highlight">Lurk mid</span>. Kontrola mid, zabijaj rotację z CT/cat. Możesz peek cat agresywnie - CT rotują B. Post-execute: dołącz B lub zostań mid lurk.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Rush Timeline</h4>
+                                    <ul>
+                                        <li>0:53 - Call rush, wszyscy tunele FULL SPEED</li>
+                                        <li>0:48 - Exit tunele, flash door (Frostnik)</li>
+                                        <li>0:47 - Olbrych wylatuje, Qali smoke window w locie</li>
+                                        <li>0:46-0:40 - Clear site, overwhelming numbers</li>
+                                        <li>0:35 - Plant, setup post-plant</li>
+                                    </ul>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Overwhelming Numbers:</strong> Rush działa bo jest nas 4vs2 na site. Nie strzelamy pojedynczo - wbiegamy razem, rozpraszamy się (car, plat, closet, back) i CT nie może strzelać do wszystkich. Cel: plant bomby nawet przy stratach.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- NUKE -->
+            <div id="nuke" class="map-content">
+                
+                <!-- CT SIDE NUKE -->
+                <div class="side-section">
+                    <div class="side-header">
+                        <h2>CT Side - Nuke</h2>
+                        <span class="side-badge badge-ct">Obrona</span>
+                    </div>
+                    <div class="tactics-grid">
+                        
+                        <div class="tactic-card ct-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-shield"></i>
+                                    3 Outside / 2 Lower Standard
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Standard</span>
+                                    <span class="meta-tag">Control</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Standard Nuke setup. 3 graczy kontrola outside (ramp/silo/yard), 2 lower (vents watch + radio/toxic).</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (Ramp Control)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Ramp</span>. Kontrolujesz outside od ramp. Grasz defensive - słuchaj T rush. Masz <span class="utility">smoke squeaky</span> (0:40) - blokuje squeaky rush. Przy outside pressure: calluj ile ich, spadaj silo/heaven help.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (AWP Outside)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Silo/yard z AWP</span>. Szukasz early pick. Peek ramp (0:50), strzelasz i chowasz. Przy execute outside: spadaj heaven, trzymaj long angle z AWP. Survival kluczowy.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Yard/Heaven)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Yard lub heaven rotation</span>. Pomaga Sxwh kontrolować outside. Przy execute: spadaj heaven, <span class="utility">molly rafters</span>, asekuruj AWP. Flexible pozycja.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Vents Watch)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Lower - vents watch</span>. Słuchasz vents rush. Trzymaj angle vents door. Przy squeaky rush: rotate ramp help. Przy lower execute: calluj, spadaj radio/secret z Olbrychem.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (Radio/Toxic)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">Lower - radio/toxic</span>. Trzymaj lower site. Słuchaj squeaky/vents. Masz <span class="utility">molly vents</span> przy rush. Przy execute: spadaj z Frostnikiem secret/ramp, retake.
+                                    </div>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Standard Utility</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Squeaky (Qali - 0:40)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Rafters (Fnight - execute)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Vents (Olbrych - rush)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Rotacja:</strong> Outside execute → Lower gracze rotują ramp/heaven help. Squeaky/Lower execute → Outside gracze (oprócz AWP) rotują lower. AWP ZAWSZE zostaje outside long angle.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- T SIDE NUKE -->
+                <div class="side-section">
+                    <div class="side-header">
+                        <h2>T Side - Nuke</h2>
+                        <span class="side-badge badge-t">Atak</span>
+                    </div>
+                    <div class="tactics-grid">
+                        
+                        <div class="tactic-card t-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-bomb"></i>
+                                    Outside Ramp Execute (A)
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Execute</span>
+                                    <span class="meta-tag">Outside</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Standard A hit przez outside. Kontrola outside, setup, pełne utility execute.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (IGL/Smoke)</div>
+                                    <div class="player-task">
+                                        Call: <span class="highlight">"Outside control, A execute"</span>. Push outside (0:50). Kontrola do silo. Setup (0:30). Execute: <span class="utility">smoke heaven, smoke door, smoke silo</span>. Wchodzisz drugi za Olbrychem ramp. Post-plant: rafters/site.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (Entry Ramp)</div>
+                                    <div class="player-task">
+                                        Outside control z teamem. Setup ramp. Execute: <span class="utility">molly heaven, molly rafters</span>. Po utility + <span class="utility">flash</span> <span class="highlight">RUSH RAMP pierwszy</span>. Sprawdź silo → site. Post-plant: site/hut.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Flash + Third)</div>
+                                    <div class="player-task">
+                                        Outside z teamem. Setup silo z <span class="utility">2x flash</span>. Execute: <span class="highlight">flash ramp/site</span> x2 (timing z Olbrych entry). Wchodzisz trzeci, czyść rafters/heaven. Post-plant: heaven watch.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT (Silo Clear)</div>
+                                    <div class="player-task">
+                                        Execute: wchodzisz <span class="highlight">silo side</span>. Czyść silo thoroughly (za red, toxic room). Pomóż clear site. Post-plant: trophy/silo watch retake.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> SXWH (AWP Cover)</div>
+                                    <div class="player-task">
+                                        Outside control, ale <span class="highlight">ZOSTAŃ outside z AWP</span> podczas execute. Trzymaj T roof/outside - zabijaj rotację. Post-plant: outside long angle z AWP - kluczowe.
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Execute Timeline</h4>
+                                    <ul>
+                                        <li>0:50 - Outside control (5 graczy)</li>
+                                        <li>0:40 - Kontrola do silo/yard</li>
+                                        <li>0:35 - Setup: ramp ready</li>
+                                        <li>0:30 - Execute: 3x smoke, 2x molly</li>
+                                        <li>0:28 - Flash x2</li>
+                                        <li>0:27 - Olbrych rush ramp, team za nim</li>
+                                        <li>0:20 - Clear site, plant default/rafters</li>
+                                    </ul>
+                                </div>
+
+                                <div class="utility-box">
+                                    <h4><i class="fa-solid fa-fire"></i> Outside Execute Utility</h4>
+                                    <div class="utility-list">
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Heaven (Qali)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Door (Qali)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-cloud"></i> Smoke Silo (Qali)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Heaven (Olbrych)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-fire"></i> Molly Rafters (Olbrych)</span>
+                                        <span class="utility-item"><i class="fa-solid fa-burst"></i> Flash Ramp x2 (Frostnik)</span>
+                                    </div>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Post-Plant Hold:</strong> Heaven: Frostnik, Rafters: Qali, Site: Olbrych+Fnight, Outside AWP: Sxwh. Najważniejsze: heaven watch (rotacja CT) i outside AWP (main retake path).
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tactic-card t-side">
+                            <div class="tactic-header">
+                                <h3 class="tactic-title">
+                                    <i class="fa-solid fa-fire-flame-curved"></i>
+                                    Squeaky Rush B (Lower)
+                                </h3>
+                                <div class="tactic-meta">
+                                    <span class="meta-tag">Rush</span>
+                                    <span class="meta-tag">Fast</span>
+                                </div>
+                            </div>
+                            <div class="tactic-body">
+                                <p class="tactic-desc">Szybki rush B przez squeaky. Zaskoczenie i overwhelming force.</p>
+                                
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> QALI (Call + Third)</div>
+                                    <div class="player-task">
+                                        Call: <span class="highlight">"Squeaky rush B, full speed!"</span>. Wszyscy squeaky (0:53). Wchodzisz trzeci. Czyść radio/toxic. Post-plant: ramp watch.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> OLBRYCH (First Entry)</div>
+                                    <div class="player-task">
+                                        <span class="highlight">PIERWSZY przez squeaky</span>. Po <span class="utility">flash</span> wylatujesz. Sprawdź vents → radio. Often zginiesz ale otwierasz. Komunikuj szybko pozycje CT.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FROSTNIK (Flash + Second)</div>
+                                    <div class="player-task">
+                                        Za Olbrychem. <span class="utility">Flash przez squeaky</span>. Wchodzisz drugi, tradeuj. Czyść vents side. Post-plant: vents watch kluczowe.
+                                    </div>
+                                </div>
+
+                                <div class="player-section">
+                                    <div class="player-name"><i class="fa-solid fa-user"></i> FNIGHT + SXWH (Entry Support)</div>
+                                    <div class="player-task">
+                                        Wchodzicie 4/5. Rozpraszacie się: ramp, radio, toxic, secret. Overwhelming. Post-plant: defensive setup (vents, ramp, secret).
+                                    </div>
+                                </div>
+
+                                <div class="timing-section">
+                                    <h4><i class="fa-solid fa-clock"></i> Rush Flow</h4>
+                                    <ul>
+                                        <li>0:53 - Wszyscy squeaky FULL SPEED</li>
+                                        <li>0:49 - Flash squeaky (Frostnik)</li>
+                                        <li>0:48 - Olbrych wylatuje pierwszy</li>
+                                        <li>0:47-0:40 - Rush site, overwhelming 4-5vs2</li>
+                                        <li>0:35 - Plant, setup</li>
+                                    </ul>
+                                </div>
+
+                                <div class="important-note">
+                                    <strong>Numbers Game:</strong> Rush B działa bo lower setup zwykle 2 CT only. Wbiegamy 4-5vs2, rozpraszamy się i przytłaczamy. Cel: plant bomby szybko nawet przy stratach. Post-plant vents watch KLUCZOWY - główny retake path.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('password').addEventListener('keypress', e => {
+        if (e.key === 'Enter') login();
+    });
+    document.getElementById('username').addEventListener('keypress', e => {
+        if (e.key === 'Enter') login();
+    });
+
+    function login() {
+        const user = document.getElementById('username').value;
+        const pass = document.getElementById('password').value;
+        
+        if (user === 'kaskaderzy' && pass === 'ZAQ!wsx') {
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('dashboard').style.display = 'grid';
+        } else {
+            document.getElementById('error-msg').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('error-msg').style.display = 'none';
+            }, 3000);
+        }
+    }
+
+    function switchTab(tabId, element) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+        
+        document.getElementById(tabId).classList.add('active');
+        element.classList.add('active');
+    }
+
+    function switchMap(mapId, element) {
+        document.querySelectorAll('.map-content').forEach(map => map.classList.remove('active'));
+        document.querySelectorAll('.map-btn').forEach(btn => btn.classList.remove('active'));
+        
+        document.getElementById(mapId).classList.add('active');
+        element.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
